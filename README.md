@@ -26,9 +26,18 @@ Start Claude Code in this folder. Type a skill, or describe what you want in ord
 
 Saving a Markdown file into `raw/` by hand works too. The next `/process` will find it.
 
+### Starting over
+
+`/reset` clears the content. It shows what will be removed and asks before doing anything.
+
+- `/reset all` empties `raw/`, `wiki/`, `projects/`, and `archive/`.
+- `/reset keep-notes` throws away the wiki and project pages but moves every archived note back to the inbox, so `/process` can rebuild from your originals.
+
+Either way the previous state is tagged `sift-pre-reset-<timestamp>` first and the reset is one commit, so `git revert HEAD` undoes it.
+
 ## What you can rely on
 
-- Nothing you captured is ever lost. A note leaves the inbox only by moving to `archive/`, and archived files are never changed.
+- Nothing you captured is lost in normal use. A note leaves the inbox only by moving to `archive/`, and archived files are never changed. Only `/reset`, which you start yourself, removes them.
 - The wiki does not sprawl. Before a page is created, existing pages are searched and extended instead.
 - Every statement is traceable. Each page ends with links to the archived notes it came from.
 - Every pass can be undone. One run of a skill is one Git commit.
