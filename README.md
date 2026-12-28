@@ -18,7 +18,7 @@ Start Claude Code in this folder. Type a skill, or describe what you want in ord
 
 | Skill | Result |
 | --- | --- |
-| `/capture <note, link, or file>` | The input is stored in `raw/` word for word, and the reply says how many notes are waiting. Add "and process it" to sift it straight away. |
+| `/capture <note, link, or file>` | The input is stored in `raw/` word for word, and the reply says how many notes are waiting. Add `--full` after a link to save the page as well, or "and process it" to sift the note straight away. |
 | `/process` | Everything in `raw/` is worked into the wiki and projects, the originals go to `archive/`, and the pass is committed. |
 | `/query <question>` | An answer drawn from your notes, with links to the files behind it. Nothing is modified. |
 | `/lint` | A report on dead links, index mismatches, pages without sources, and what is waiting in the inbox. `/lint fix` repairs what it can. |
@@ -61,7 +61,7 @@ The note holds your words exactly, under a title and a date, and the capture is 
 Saved raw/2026-12-28-sive-rs-hellyeah.md. 2 note(s) waiting in raw/.
 ```
 
-Only the URL is stored. The page is not fetched unless you ask for its contents.
+Only the URL is stored. The page is not fetched unless you ask for its contents, which adding `--full` after the URL does. That also saves the page as downloaded, without its images, in `raw/assets/`, so the content survives if the site goes away. Pages that need a sign-in or JavaScript usually cannot be saved this way; you get the URL alone and a line saying so.
 
 ### 3. Capture a file
 
@@ -84,6 +84,8 @@ Source: Brew Log.txt
 
 first three days of logging every cup
 ```
+
+A file is also the most dependable way to save a long transcript. If you paste one instead, leave it on the clipboard: the text is taken from there, not retyped. Say when the conversation happened ("from Tuesday's call") and the note records that in a `Date:` line.
 
 ### 4. Capture without the slash
 

@@ -13,15 +13,18 @@ A captured note is a small header followed by the input, untouched:
 ```markdown
 # <Short Title>
 Captured: YYYY-MM-DD
+Date: <YYYY-MM-DD the thing happened>
 Source: <where it came from: a URL or a file name>
 
 <the input, word for word>
 ```
 
 - It is saved as `raw/YYYY-MM-DD-<slug>.md`, with a slug of two to five words. When that name is already in use, try `-2`, then `-3`, and so on. A note already in the inbox is never replaced.
-- One empty line separates the header from the body. The `Source:` line appears only when there is a source to name.
+- One empty line separates the header from the body. The `Source:` line appears only when there is a source to name. The `Date:` line appears only when the owner said that what the note records happened on a different day from its capture.
 - A file that accompanies a note is copied as-is into `raw/assets/` under a hyphenated lowercase name, and the note links to it as `../raw/assets/<file>`. Writing the link that way means it still resolves after the note has moved to `archive/`, which `./assets/<file>` would not.
 - A picture pasted into the conversation is saved the same way, once `/capture` has recovered it from the path shown for it or from the clipboard. If it cannot be recovered, the note is not written until the owner supplies the file.
+- A web page saved with `/capture <url> --full` is stored in `raw/assets/` exactly as downloaded. The note holds the URL and a link to that copy.
+- A long paste is added to the note by script from the clipboard, never retyped.
 - A note that is only a file has a body that is only the link. What the file shows is described later, on the pages `/process` writes, never in the note.
 - A file named `raw/YYYY-MM-DD-adr-<project-slug>-<slug>.md` is an ADR capture and follows `.claude/rules/adr.md` instead of the layout above.
 - The owner may save notes here directly, without a header or a date in the name. Do not tidy them. `/process` copes with both.
