@@ -2,3 +2,5 @@
 *.tmp
 .claude/settings.local.json
 .current-project
+ui/node_modules/
+ui/dist/
