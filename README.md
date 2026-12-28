@@ -10,6 +10,7 @@ wiki/       one page per subject, all listed in wiki/index.md
 projects/   one folder per effort: status, decisions, actions, milestones, risks, open questions
 archive/    the original of every sifted note, exactly as captured
 .claude/    the skills, rules, hooks, and settings that run all of this
+ui/         a web app for all of the above, if you would rather not use a terminal
 ```
 
 ## Using it
@@ -43,6 +44,16 @@ A project is a folder with a `README.md` holding its status, purpose, and open q
 | `/project archive` | The project is marked completed. Its pages stay where they are. |
 
 Commands use the selected project unless you name another. The selection is kept in `.current-project`, which is not committed and is shared by every session open in this folder. To keep one note out of the selected project, say so: `/capture not about the project: ...`.
+
+### In the browser
+
+```console
+$ cd ui
+$ npm install      # the first time only
+$ npm start
+```
+
+This opens Sift at `http://127.0.0.1:4317`. You can capture notes, links, transcripts, and files, process the inbox, read the wiki, work on projects, ask questions, and undo the last pass. It runs the same skills on the same files, so you can switch between it and the terminal freely. [ui/README.md](ui/README.md) has the details, including how it signs in.
 
 ### Starting over
 
