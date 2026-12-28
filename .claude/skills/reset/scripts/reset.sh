@@ -86,6 +86,7 @@ fi
 
 find wiki -mindepth 1 ! -path wiki/index.md -delete
 find projects -mindepth 1 ! -name .gitkeep -delete
+rm -f .current-project   # the selection names a project that is now gone
 
 # Empty the index between its markers, keeping the text around them.
 if [ -f wiki/index.md ] && grep -q 'TOPICS_START' wiki/index.md; then

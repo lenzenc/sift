@@ -6,10 +6,10 @@ This repository is the owner's long-term memory, kept as ordinary Markdown under
 
 | Folder | What lives there | Written by |
 | --- | --- | --- |
-| `raw/` | The inbox. Anything captured and not yet sifted, as `YYYY-MM-DD-<slug>.md`. Files that came with a note sit in `raw/assets/`. | `/capture`, `/adr`, or the owner directly |
-| `wiki/` | What is currently known, one subject per page, no subfolders. `wiki/index.md` lists every page. | `/process` |
-| `projects/` | Work in progress. Each effort has `projects/<project-slug>/README.md` and may have an `adr/` folder. | `/process` |
-| `archive/` | The untouched original of every note that has been sifted. | `/process`, by moving files in |
+| `raw/` | The inbox. Anything captured and not yet sifted, as `YYYY-MM-DD-<slug>.md`. Files that came with a note sit in `raw/assets/`. | `/capture`, `/adr`, `/project`, or the owner directly |
+| `wiki/` | What is currently known, one subject per page, no subfolders. `wiki/index.md` lists every page. | `/process`, `/project` |
+| `projects/` | Work in progress. Each effort has `projects/<project-slug>/README.md`, pages such as `decisions.md` and `actions.md` once there is something to put in them, and possibly an `adr/` folder. | `/process`, `/project` |
+| `archive/` | The untouched original of every note that has been sifted. | `/process` and `/project`, by moving files in |
 
 The path of a note: it lands in `raw/`, its content is worked into `wiki/` and `projects/`, and the file itself is then moved to `archive/`.
 
@@ -19,12 +19,15 @@ The path of a note: it lands in `raw/`, its content is worked into `wiki/` and `
 | --- | --- |
 | `/capture` | Put something in the inbox exactly as it was given. |
 | `/process` | Sift the inbox into the wiki and projects, archive the originals, commit. |
+| `/project` | Create, select, review, or complete a project, and record decisions on it. |
 | `/query` | Answer a question from the repository and show which files back the answer. Changes nothing. |
 | `/lint` | Check the repository against its own rules and report. Repairs only on request. |
 | `/adr` | Write down or look up a software project's architecture decisions. |
 | `/reset` | Clear the content and start over. Only the owner can start it. |
 
 The exact shape of each kind of page is defined in `.claude/rules/` (`wiki.md`, `projects.md`, `adr.md`, `raw-and-archive.md`). Those files load by themselves when a matching file is opened. Before creating the first page in a folder during a session, read the matching rule file.
+
+**Selected project.** `/project select` stores a project's slug in `.current-project`, which Git ignores. While it is set, `/capture` tags new notes with that project.
 
 ## Writing conventions
 

@@ -4,7 +4,7 @@
 
 ## Steps
 
-1. **Work out which project and which ADR.** Both slugs come from the file name, but a project slug may itself contain hyphens, so the split is ambiguous from the name alone. Settle it with the draft's `**Project:**` line and the list of folders in `projects/`. A draft whose project you cannot establish stays in `raw/`; say so in the report. A project that is clearly named but has no folder yet gets a `projects/<project-slug>/README.md` in the usual layout.
+1. **Work out which project and which ADR.** Both slugs come from the file name, but a project slug may itself contain hyphens, so the split is ambiguous from the name alone. Settle it with the draft's `**Project:**` line and the list of folders in `projects/`. A draft whose project you cannot establish stays in `raw/`; say so in the report. A project that is clearly named but has no folder yet gets a `projects/<project-slug>/README.md` in the usual layout, with `**Status:** Active`.
 
 2. **Is it a withdrawal?** A draft carrying `**Deprecates:** YYYY-MM-DD-slug` withdraws that ADR and puts nothing in its place. For such a draft:
    - set the named ADR's status line to `**Status:** Deprecated — <the reason, taken from the draft's Context, in one line>`;
@@ -21,7 +21,7 @@
    - [YYYY-MM-DD-adr-<project-slug>-<slug>.md](../../../archive/YYYY-MM-DD-adr-<project-slug>-<slug>.md)
    ```
 
-5. **List it.** In `projects/<project-slug>/adr/index.md` (create it from the layout in the rules if absent), add a line inside the markers, keeping the most recent date first: `- [YYYY-MM-DD-slug](./YYYY-MM-DD-slug.md) — **<Status>** — <the decision in one sentence>`. Check that the project's `README.md` contains `[ADRs](./adr/index.md)` and add it if not.
+5. **List it.** In `projects/<project-slug>/adr/index.md` (create it from the layout in the rules if absent), add a line inside the markers, keeping the most recent date first: `- [YYYY-MM-DD-slug](./YYYY-MM-DD-slug.md) — **<Status>** — <the decision in one sentence>`. Check that the project's `README.md` contains `[ADRs](./adr/index.md)` at the end of its `## Pages` list, and add it if not.
 
 6. **Retire what it replaces.** When the draft has `**Supersedes:** YYYY-MM-DD-old-slug`:
    - in the old ADR, replace the status line with `**Status:** Superseded by [YYYY-MM-DD-<slug>](./YYYY-MM-DD-<slug>.md)` and touch nothing else in that file, since its body documents the thinking of its day;
@@ -35,7 +35,7 @@
 
    A replacement gets a second line with action `superseded` and target `YYYY-MM-DD-old-slug -> YYYY-MM-DD-slug`.
 
-8. **Connect it to the wiki.** Where a wiki page deals with the same matter, give it a link to the ADR, for instance `[ADR: <title>](../projects/<project-slug>/adr/YYYY-MM-DD-<slug>.md)`, and add the draft's archive path to that page's `## Sources`. The project's `## Decisions` list may get a dated one-liner that links the ADR. Keep the reasoning itself in the ADR only. A second copy in the wiki would slowly stop matching the first.
+8. **Connect it to the wiki.** Where a wiki page deals with the same matter, give it a link to the ADR, for instance `[ADR: <title>](../projects/<project-slug>/adr/YYYY-MM-DD-<slug>.md)`, and add the draft's archive path to that page's `## Sources`. The project's `decisions.md` gets a dated one-liner that links the ADR, and if the project has an `architecture.md` that covers the same part of the design, bring it up to date and link the ADR there. Pages changed this way list the draft's archive path under `## Sources`. Keep the reasoning itself in the ADR only. A second copy in the wiki would slowly stop matching the first.
 
 Now go back to `/process` sub-step 7 and file the draft in `archive/`. In the commit message and the report, a draft counts as one note. Name any ADRs published, replaced, or withdrawn on the second line of the report.
 

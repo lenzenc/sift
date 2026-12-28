@@ -12,6 +12,7 @@ Get something into the inbox quickly and faithfully. This skill does no thinking
 ## Context
 
 - Today: !`date +%F`
+- Selected project: !`cat .current-project 2>/dev/null || echo "(none)"`
 - Already in `raw/`: !`ls raw 2>/dev/null | grep -v '^assets$' || true`
 
 ## Input
@@ -31,11 +32,14 @@ When nothing appears above, the thing to save is whatever the user just supplied
    Captured: YYYY-MM-DD
    Date: <YYYY-MM-DD the thing happened>
    Source: <URL or file name it came from>
+   Project: <project-slug>
 
    <the input, word for word>
    ```
 
    Leave the `Source:` line out if the input has no origin worth naming. Include the `Date:` line only when the user says when the meeting, call, or event took place and that was not today ("Tuesday's call with Priya"). Work out the calendar date from what they said. Never infer it from the content, and leave it out if you are unsure.
+
+   Include the `Project:` line when a project is selected (see Context), or when the user says which project the note is for and it has a folder in `projects/`; what they say wins over the selection. Leave it out when neither applies, or when they say the note is not about the project. Do not judge from the content whether it fits: tag it, and the reply tells the user so. Words that only say where the note goes ("for the podcast project:") are an instruction to you, not part of the note.
 4. When the input is a file, or comes with one (a picture, a PDF, a recording's transcript), copy that file unmodified into `raw/assets/` under a hyphenated lowercase name, avoiding existing names the same way. Link to it in the note as `../raw/assets/<file>`. The `../raw/` prefix looks redundant from inside `raw/`, but it is what keeps the link valid after the note moves to `archive/`.
 
    A picture pasted straight into the conversation has no path to copy from. Get it onto disk first:
@@ -68,5 +72,5 @@ When nothing appears above, the thing to save is whatever the user just supplied
 ## Finish
 
 - Commit message: `sift: capture YYYY-MM-DD-<slug>.md`
-- Tell the user the name of the file and how many notes are now waiting, in a single line: `Saved raw/<name>.md. N note(s) waiting in raw/.` N is the notes in the listing under Context plus the one just written; `raw/assets/` does not count. Add a second line only if a page asked for with `--full` could not be saved.
+- Tell the user the name of the file and how many notes are now waiting, in a single line: `Saved raw/<name>.md. N note(s) waiting in raw/.` N is the notes in the listing under Context plus the one just written; `raw/assets/` does not count. When the note has a `Project:` line, write `Saved raw/<name>.md for <project-slug>.` instead, followed by the same count. Add a second line only if a page asked for with `--full` could not be saved.
 - If the user asked in the same message for the note to be processed as well ("capture this and process it"), run `/process` once the capture commit is made. Otherwise stop here; sifting waits until the owner asks.

@@ -7,7 +7,7 @@ A long-term memory in plain Markdown, operated with [Claude Code](https://claude
 ```text
 raw/        the inbox: notes waiting to be sifted, plus raw/assets/ for attached files
 wiki/       one page per subject, all listed in wiki/index.md
-projects/   one folder per ongoing effort, with decisions and open questions
+projects/   one folder per effort: status, decisions, actions, milestones, risks, open questions
 archive/    the original of every sifted note, exactly as captured
 .claude/    the skills, rules, hooks, and settings that run all of this
 ```
@@ -20,11 +20,29 @@ Start Claude Code in this folder. Type a skill, or describe what you want in ord
 | --- | --- |
 | `/capture <note, link, or file>` | The input is stored in `raw/` word for word, and the reply says how many notes are waiting. Add `--full` after a link to save the page as well, or "and process it" to sift the note straight away. |
 | `/process` | Everything in `raw/` is worked into the wiki and projects, the originals go to `archive/`, and the pass is committed. |
+| `/project <command>` | Projects are created, selected, reviewed, and completed directly. See [Projects](#projects). |
 | `/query <question>` | An answer drawn from your notes, with links to the files behind it. Nothing is modified. |
 | `/lint` | A report on dead links, index mismatches, pages without sources, and what is waiting in the inbox. `/lint fix` repairs what it can. |
 | `/adr record <project> ...` | An architecture decision for a software project is written up and queued for publishing. |
 
 Saving a Markdown file into `raw/` by hand works too. The next `/process` will find it.
+
+### Projects
+
+A project is a folder with a `README.md` holding its status, purpose, and open questions. `/process` adds `requirements.md`, `architecture.md`, `decisions.md`, `actions.md`, `milestones.md`, `risks.md`, and `meetings.md` as notes bring something to put in them, so a small project stays small.
+
+| Command | Result |
+| --- | --- |
+| `/project create <name>: <what it is for>` | The project exists straight away, and is selected. |
+| `/project list` | Active projects. Add `all` for completed ones too. |
+| `/project select <project>` | New captures are tagged with this project until you select another, or `none`. |
+| `/project status` | Where things stand: open actions, next milestone, risks, open questions. |
+| `/project decision <what you decided>` | A dated line in `decisions.md`, without waiting for `/process`. |
+| `/project actions` | What is still to be done, overdue first. |
+| `/project recap` | What happened in the last week, or since a date you give. |
+| `/project archive` | The project is marked completed. Its pages stay where they are. |
+
+Commands use the selected project unless you name another. The selection is kept in `.current-project`, which is not committed and is shared by every session open in this folder. To keep one note out of the selected project, say so: `/capture not about the project: ...`.
 
 ### Starting over
 
@@ -37,7 +55,7 @@ Either way the previous state is tagged `sift-pre-reset-<timestamp>` first and t
 
 ## Examples
 
-Each example below was run with Claude Code in a fresh copy of this repository, in the order shown, and the replies are what came back (long ones are trimmed). Claude's wording will differ from run to run. The file names, commit messages, and page layouts will not.
+Each example below was run with Claude Code in a fresh copy of this repository, in the order shown, and the replies are what came back (long ones are trimmed). Examples 18 to 22 come from a second fresh copy. Claude's wording will differ from run to run. The file names, commit messages, and page layouts will not.
 
 ### 1. Capture a thought
 
@@ -152,7 +170,7 @@ Left open: newsletter weekly or fortnightly; which grind setting the logged cups
 
 Three things to notice:
 
-- The newsletter note described work in progress, so it became a project as well as a wiki page. `projects/own-newsletter-sender/README.md` lists the two decisions with their date and the weekly-or-fortnightly question as open.
+- The newsletter note described work in progress, so it became a project as well as a wiki page. In `projects/own-newsletter-sender/`, `decisions.md` lists what was decided with the date, and `README.md` has the weekly-or-fortnightly question as open.
 - The hand-saved `grinder.md` was archived as `2026-12-28-grinder.md`.
 - The bare link got a short page of its own with an open question asking what it was saved for. Claude did not fetch the page or guess.
 
@@ -390,6 +408,95 @@ Restore them with: git restore --staged --worktree -- <path>
 ```
 
 Both exit with status 2, which is what stops Claude's `git commit`. Put the files back with the `git restore` commands it prints.
+
+### 18. Start a project
+
+```text
+/project create Allotment Watering: get the beds watering themselves so I can go away in summer
+```
+
+```text
+Created [Allotment Watering](projects/allotment-watering/README.md): "Get the beds watering themselves so I can go away in summer." Your original wording is kept in [the archived note](archive/2026-12-28-start-allotment-watering.md).
+
+Selected `allotment-watering`. New captures will be tagged with it.
+```
+
+The project is one commit, `sift: project create allotment-watering`. Asking for `/project create Watering the allotment` afterwards creates nothing: Claude points out that it looks like the same effort.
+
+### 19. Capture into the selected project
+
+```text
+/capture It has to be fixable with the tools already in the shed. Maybe a moisture sensor per bed?
+/capture ~/Downloads/kickoff.txt from yesterday's call
+```
+
+```text
+Saved raw/2026-12-28-moisture-sensor-per-bed.md for allotment-watering. 1 note waiting in raw/.
+Saved raw/2026-12-28-kickoff-call.md for allotment-watering. 2 note(s) waiting in raw/.
+```
+
+Each note gets a `Project: allotment-watering` line in its header. After `/process`, the transcript of the call has been sorted onto the project's pages:
+
+```markdown
+# Actions — Allotment Watering
+
+What people have committed to do for [Allotment Watering](./README.md).
+
+- [ ] Order the pump and send me the receipt — Tom, due 2027-01-01 (noted 2026-12-27)
+```
+
+Tom had said "by Friday", so the date was worked out from the day of the call. The first-bed target went to `milestones.md`, the worry about the water running dry to `risks.md`, and "no mains water" to `requirements.md`. The moisture sensor was only a maybe, so it is an open question. A remark about mulch went to the wiki, because it is true of any garden.
+
+### 20. Record a decision
+
+```text
+/project decision Drip lines, not sprinklers. Dana has used both and sprinklers waste half of it.
+```
+
+```text
+Recorded in [decisions.md](projects/allotment-watering/decisions.md) for Allotment Watering: drip lines, not sprinklers, because Dana has used both and sprinklers waste half of the water. I took "half of it" to mean the water.
+...
+```
+
+Your words are archived as a note, as always. Other notes in the inbox are left for `/process`.
+
+### 21. See where a project stands
+
+```text
+/project status
+```
+
+```text
+**[Allotment Watering](projects/allotment-watering/README.md)** is active. Its purpose is to get the beds watering themselves so you can go away in summer.
+...
+**[Open actions](projects/allotment-watering/actions.md)** (none overdue)
+- Tom: order the pump and send you the receipt, due 2027-01-01 (in 4 days).
+
+**[Next milestone](projects/allotment-watering/milestones.md)**
+- First bed watering itself, target 2027-03-01.
+
+**[Open risks](projects/allotment-watering/risks.md)**
+- The water butt runs dry in July (Tom's worry).
+...
+```
+
+Actions are ticked off by capturing the news. After `/capture Tom ordered the pump, receipt came through. First bed target slips to 15 March, he is away.` and `/process`, the pump order is ticked with the date, and the milestone shows both its new date and its old one.
+
+### 22. Finish a project
+
+```text
+/project archive
+```
+
+```text
+Allotment Watering still has an open action, so I haven't archived anything yet:
+
+- **Order the pump and send you the receipt:** Tom, due 2027-01-01 ([actions.md](projects/allotment-watering/actions.md))
+...
+**Archive it anyway?** Reply "yes" to go ahead. If Tom's action is done or dropped, tell me and I'll record that too.
+```
+
+Once nothing is in the way, the project's status becomes `Completed` with the date, and it is no longer selected. The folder stays in `projects/`; `archive/` is only for original notes.
 
 ## What you can rely on
 

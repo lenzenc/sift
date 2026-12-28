@@ -1,6 +1,6 @@
 ---
 name: lint
-description: Audit the Sift repository for drift - broken links, wiki index mismatches, missing Sources footers, ADR index problems, orphan pages, and the raw/ backlog - and report findings. Fixes only when asked. Use when the user asks to lint, audit, check, or health-check their notes or wiki.
+description: Audit the Sift repository for drift - broken links, wiki index mismatches, missing Sources footers, project page and ADR index problems, orphan pages, and the raw/ backlog - and report findings. Fixes only when asked. Use when the user asks to lint, audit, check, or health-check their notes or wiki.
 argument-hint: "[fix]"
 allowed-tools: Read, Glob, Grep, Bash(python3 *), Bash(git status *)
 ---
@@ -17,7 +17,7 @@ Output of `.claude/skills/lint/scripts/lint.py`, run just now:
 !`python3 "${CLAUDE_SKILL_DIR}/scripts/lint.py" 2>&1 || true`
 </lint-output>
 
-"Issues" break a convention. "Notes" are informational: backlog, pending ADR captures, orphan pages, and split candidates.
+"Issues" break a convention. "Notes" are informational: backlog, pending ADR captures, unknown project names, orphan pages, and split candidates.
 
 ## Arguments
 
@@ -30,6 +30,7 @@ $ARGUMENTS
    - **Near-duplicate topics:** index entries that look like the same topic under two names (synonyms, plural forms, abbreviations).
    - **Stale open questions:** an `## Open Questions` item that the same page or a linked page now answers.
    - **Unlogged contradictions:** two pages that state conflicting facts with nothing recorded under `## Open Questions`.
+   - **Duplicated project facts:** the same decision or action spelled out on two pages of one project, where one should link to the other.
    Read only the pages needed to confirm a suspicion, and report these as observations with the evidence, since they are judgments.
 3. Report, grouped by check, with file paths. Give each issue one line saying what is wrong and what the fix would be.
 

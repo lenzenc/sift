@@ -22,6 +22,7 @@ $ARGUMENTS
 
 1. Begin with `wiki/index.md`. Choose the wiki and project pages likely to hold the answer and read just those. When nothing in the index looks relevant, grep `wiki/`, `projects/`, and `archive/` for the question's distinctive words before deciding the notes are silent on it.
 2. Go back to the originals when it matters. A wiki page condenses its sources, so if the question turns on exact wording or a detail, follow the page's `## Sources` links into `archive/`.
+   For a project, start at its `README.md` and follow `## Pages` to the one that fits the question: requirements, architecture, decisions, actions, milestones, risks, or meetings.
 3. Look at the inbox too. Notes still in `raw/` may be more recent than anything in the wiki. Use them, and flag that they have not been sifted yet.
 4. If the question concerns a software project or a technical choice, check for `projects/<project-slug>/adr/index.md`. Read the ADRs marked `Accepted` that apply, and look for drafts at `raw/*-adr-<project-slug>-*.md`. An ADR that says `Superseded by` is out of date: follow the link to its replacement. Mention it when part of the answer comes from a draft.
 5. Answer briefly. Attach a link to every statement, written relative to the repository root, like `[Episode Length](wiki/episode-length.md)`.

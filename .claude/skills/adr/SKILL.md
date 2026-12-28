@@ -39,7 +39,7 @@ That usually means the decision does at least one of these:
 
 It is not worth an ADR when the change is a fix or cleanup that leaves the design as it was, one more instance of a pattern the project already uses, a version bump with no structural effect, an experiment that is not being kept, or something the code makes obvious to anyone who reads it.
 
-When the user wants an ADR for something that does not meet the test, tell them briefly why, and suggest capturing it with `/capture` so it lands as a dated line in the project's `## Decisions`. If they still prefer an ADR, write it.
+When the user wants an ADR for something that does not meet the test, tell them briefly why, and suggest `/project decision`, which adds it as a dated line to the project's `decisions.md`. If they still prefer an ADR, write it.
 
 ## Record
 

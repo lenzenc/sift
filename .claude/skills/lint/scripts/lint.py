@@ -25,6 +25,17 @@ SCHEME = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
 INDEX_ENTRY = re.compile(r"^- \[(.+?)\]\(\./([^)]+)\) — \S.*$")
 ADR_ENTRY = re.compile(r"^- \[(.+?)\]\(\./([^)]+)\) — \*\*(\w+)\*\* — \S.*$")
 STATUS = re.compile(r"^\*\*Status:\*\*\s*(\w+)", re.M)
+PROJECT_STATUS = re.compile(r"^\*\*Status:\*\* (Active|Completed — \d{4}-\d{2}-\d{2})\s*$", re.M)
+PROJECT_LINE = re.compile(r"^Project:\s*(\S+)\s*$")
+PROJECT_PAGES = (
+    "requirements.md",
+    "architecture.md",
+    "decisions.md",
+    "actions.md",
+    "milestones.md",
+    "risks.md",
+    "meetings.md",
+)
 PAGE_LINES = 150
 
 
@@ -207,9 +218,6 @@ class Linter:
                 self.report.issue(group, "%s/: not lowercase kebab-case" % self.rel(project))
             if not (project / "README.md").is_file():
                 self.report.issue(group, "%s/: missing README.md" % self.rel(project))
-            for path in md_files(project):
-                if path.name != "README.md" and not KEBAB.match(path.stem):
-                    self.report.issue(group, "%s: not lowercase kebab-case" % self.rel(path))
         for path in md_files(self.archive):
             if not DATED.match(path.stem):
                 self.report.issue(group, "%s: not YYYY-MM-DD-<slug>.md" % self.rel(path))
@@ -264,9 +272,7 @@ class Linter:
     def _needs_sources(self):
         pages = [p for p in md_files(self.wiki) if p.name != "index.md"]
         for project in self.project_dirs:
-            readme = project / "README.md"
-            if readme.is_file():
-                pages.append(readme)
+            pages += md_files(project)
             pages += [p for p in md_files(project / "adr") if DATED.match(p.stem)]
         return pages
 
@@ -292,6 +298,50 @@ class Linter:
                     self.report.issue(group, "%s: source `%s` is not in archive/" % (name, target))
             if len(targets) != len(set(targets)):
                 self.report.issue(group, "%s: duplicate source links" % name)
+
+    def check_projects(self):
+        group = "Project pages"
+        for project in self.project_dirs:
+            pages = [p for p in md_files(project) if p.name != "README.md"]
+            for page in pages:
+                if page.name not in PROJECT_PAGES:
+                    self.report.issue(group, "%s: not one of the project pages" % self.rel(page))
+            readme = project / "README.md"
+            if not readme.is_file():
+                continue  # reported under File names
+            name = self.rel(readme)
+            text = read(readme)
+            if not PROJECT_STATUS.search(text):
+                self.report.issue(
+                    group,
+                    "%s: no `**Status:** Active` or `**Status:** Completed — YYYY-MM-DD` line" % name,
+                )
+            if "Decisions" in [heading for heading, _ in h2_sections(text)]:
+                self.report.issue(group, "%s: `## Decisions` belongs in decisions.md" % name)
+            linked = {(project / unquote(t.split("#", 1)[0])).resolve() for _, t in links_in(text)}
+            for page in pages:
+                if page.resolve() not in linked:
+                    self.report.issue(group, "%s: does not link ./%s" % (name, page.name))
+
+    def check_project_names(self):
+        """Note captures and a selection that name a project with no folder."""
+        group = "Unknown project names"
+        known = {p.name for p in self.project_dirs}
+        for path in md_files(self.raw):
+            if path in self.captures:
+                continue
+            # Only the header counts: the lines above the first empty one.
+            for line in read(path).split("\n\n", 1)[0].splitlines():
+                match = PROJECT_LINE.match(line)
+                if match and match.group(1) not in known:
+                    self.report.note(
+                        group, "%s: no folder projects/%s/ yet" % (self.rel(path), match.group(1))
+                    )
+        selection = self.root / ".current-project"
+        if selection.is_file():
+            slug = read(selection).strip()
+            if slug and slug not in known:
+                self.report.note(group, ".current-project: no folder projects/%s/" % slug)
 
     def check_adrs(self):
         group = "ADRs"
@@ -375,6 +425,8 @@ class Linter:
         self.check_names()
         self.check_index()
         self.check_sources()
+        self.check_projects()
+        self.check_project_names()
         self.check_adrs()
         self.check_orphans()
         self.check_backlog()
