@@ -57,4 +57,5 @@ When nothing appears above, the thing to save is whatever the user just supplied
 ## Finish
 
 - Commit message: `sift: capture YYYY-MM-DD-<slug>.md`
-- Tell the user the name of the file, in a single line.
+- Tell the user the name of the file and how many notes are now waiting, in a single line: `Saved raw/<name>.md. N note(s) waiting in raw/.` N is the notes in the listing under Context plus the one just written; `raw/assets/` does not count.
+- If the user asked in the same message for the note to be processed as well ("capture this and process it"), run `/process` once the capture commit is made. Otherwise stop here; sifting waits until the owner asks.

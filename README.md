@@ -18,7 +18,7 @@ Start Claude Code in this folder. Type a skill, or describe what you want in ord
 
 | Skill | Result |
 | --- | --- |
-| `/capture <note, link, or file>` | The input is stored in `raw/` word for word. |
+| `/capture <note, link, or file>` | The input is stored in `raw/` word for word, and the reply says how many notes are waiting. Add "and process it" to sift it straight away. |
 | `/process` | Everything in `raw/` is worked into the wiki and projects, the originals go to `archive/`, and the pass is committed. |
 | `/query <question>` | An answer drawn from your notes, with links to the files behind it. Nothing is modified. |
 | `/lint` | A report on dead links, index mismatches, pages without sources, and what is waiting in the inbox. `/lint fix` repairs what it can. |
