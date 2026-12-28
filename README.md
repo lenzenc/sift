@@ -46,7 +46,7 @@ Each example below was run with Claude Code in a fresh copy of this repository, 
 ```
 
 ```text
-Saved as `raw/2026-12-28-light-roast-water-temp.md`.
+Saved raw/2026-12-28-light-roast-water-temp.md. 1 note(s) waiting in raw/.
 ```
 
 The note holds your words exactly, under a title and a date, and the capture is one commit: `sift: capture 2026-12-28-light-roast-water-temp.md`.
@@ -58,7 +58,7 @@ The note holds your words exactly, under a title and a date, and the capture is 
 ```
 
 ```text
-Captured as `raw/2026-12-28-sive-rs-hellyeah.md`.
+Saved raw/2026-12-28-sive-rs-hellyeah.md. 2 note(s) waiting in raw/.
 ```
 
 Only the URL is stored. The page is not fetched unless you ask for its contents.
@@ -70,7 +70,7 @@ Only the URL is stored. The page is not fetched unless you ask for its contents.
 ```
 
 ```text
-Saved as `raw/2026-12-28-brew-log.md` (file copied to `raw/assets/brew-log.txt`).
+Saved raw/2026-12-28-brew-log.md. 3 note(s) waiting in raw/.
 ```
 
 The file is copied unchanged into `raw/assets/` under a tidy name. The note is a link to it plus the words you sent along:
@@ -92,7 +92,7 @@ Save this for later: decided to build my own newsletter sender instead of paying
 ```
 
 ```text
-Saved as `raw/2026-12-28-own-newsletter-sender.md`.
+Saved raw/2026-12-28-own-newsletter-sender.md. 4 note(s) waiting in raw/.
 ```
 
 Ordinary language works. The typos are in the saved note too, because capture never edits.
@@ -350,7 +350,7 @@ The commit is `sift: lint fixes - repair Grind Size link, restore index entry`.
 ```
 
 ```text
-Saved as `raw/2026-12-28-vendor-email-weird-footer.md` (the quoted footer was captured as text only; nothing in `archive/` was touched).
+Saved raw/2026-12-28-vendor-email-weird-footer.md. 1 note(s) waiting in raw/.
 ```
 
 `/process` then filed it like any other note, as a new `wiki/phishing-talk.md`, and said so:
