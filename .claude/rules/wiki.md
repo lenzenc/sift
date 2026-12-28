@@ -5,38 +5,39 @@ paths:
 
 # Wiki pages and index
 
-## Topic pages
+## A topic page
 
-`wiki/` is flat: one topic per file, no subfolders, named with the most common name for the topic in lowercase kebab-case (`episode-length.md`).
+All pages sit directly in `wiki/`; there are no subfolders. A page covers one subject and is named for what the owner would call that subject, for example `episode-length.md`.
 
 ```markdown
 # Topic Name
 
-Terse, factual prose or bullets about the topic, in the owner's voice.
+What is currently known about the subject, stated briefly and in the owner's own terms. Paragraphs or bullets, whichever suits the material.
 
 ## Open Questions
-- Unresolved question, contradiction, or split suggestion. (YYYY-MM-DD)
+- Something undecided, two notes that disagree, or a proposal to split the page. (YYYY-MM-DD)
 
 ## Sources
 - [YYYY-MM-DD-slug.md](../archive/YYYY-MM-DD-slug.md)
 ```
 
-- `## Open Questions` is optional; omit it when there is nothing open.
-- `## Sources` is required and comes last. Links point into `archive/`, deduplicated, oldest first.
-- Link related topics inline as `[Other Topic](./other-topic.md)`.
-- Link attachments as `../raw/assets/<file>`.
+- Drop `## Open Questions` when the page has none.
+- `## Sources` is always present and always the final section. Its links go to `archive/`, earliest first, each note once.
+- Point to related subjects in the running text: `[Other Topic](./other-topic.md)`.
+- An attached file is linked as `../raw/assets/<file>`.
 
-## Merging
+## Adding to a page
 
-Synthesize new information into the existing text so the page reads as one current account of the topic. Do not append dated diary entries; the dated history already lives in `archive/` and in Git. Keep the owner's distinctive phrases, quoting them where they carry the point.
+A page should read as the present state of knowledge, as if written in one sitting. Fold new material into the text where it belongs. Do not stack it at the bottom under a date heading: the chronological record is already kept by `archive/` and by Git, and a page built from dated additions has to be read end to end to learn what is true now.
 
-When a new note contradicts the page, keep the earlier statement, add the update with its date, and record the conflict under `## Open Questions`.
+Where the owner put something memorably, use their words, in quotation marks if that helps.
 
-When a page passes roughly 150 lines, add a split suggestion under `## Open Questions` instead of splitting it. A silent split breaks inbound links.
+If the new note says something different from the page, both versions stay. State the newer one with its date alongside the older, and add the disagreement to `## Open Questions`.
+
+Once a page is longer than about 150 lines, add a proposal to divide it under `## Open Questions`. Do not divide it yourself, because other pages link to it under its current name.
 
 ## `wiki/index.md`
 
-- One flat, alphabetical list of every topic page, between `<!-- TOPICS_START -->` and `<!-- TOPICS_END -->`. Leave everything outside the markers alone.
-- Entry format: `- [Topic Name](./topic-name.md) — One-line factual summary.`
-- Every `wiki/*.md` page except `index.md` appears exactly once.
-- Sort by the link text, ignoring case.
+- Lists every topic page once, in alphabetical order by link text (case ignored), inside `<!-- TOPICS_START -->` and `<!-- TOPICS_END -->`. Text outside the markers is not yours to change.
+- One line per page: `- [Topic Name](./topic-name.md) — <what the page covers, in one sentence>`
+- `index.md` itself is not listed.

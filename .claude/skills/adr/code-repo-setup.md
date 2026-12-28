@@ -1,10 +1,10 @@
 # Connecting a code repository to Sift's ADRs
 
-A Claude Code session opened in a project's code repository does not load Sift's skills or rules. Two small additions to that repository give it what it needs.
+Sift's skills and rules load only in sessions started in Sift. A session started in a project's code repository needs two things added to that repository before it can read and write the project's ADRs.
 
-## 1. Let the session reach Sift
+## 1. Give the session access to Sift
 
-In the code repository's `.claude/settings.local.json` (local, because the path is specific to this machine):
+Put this in the code repository's `.claude/settings.local.json`. The local file is the right place because the path only makes sense on this machine.
 
 ```json
 {
@@ -14,22 +14,23 @@ In the code repository's `.claude/settings.local.json` (local, because the path 
 }
 ```
 
-Alternatively, start the session with `claude --add-dir /Users/craiglenzen/dev/sift`.
+Launching with `claude --add-dir /Users/craiglenzen/dev/sift` has the same effect for one session.
 
-## 2. Add this block to the code repository's `CLAUDE.md`
+## 2. Tell the session what to do
 
-Replace `<project-slug>` with the folder name under `projects/`.
+Paste the following into the code repository's `CLAUDE.md`, substituting the project's folder name under `projects/` for `<project-slug>`.
 
 ```markdown
 ## Architecture Decision Records
 
-Decisions for this repository are recorded in Sift at `/Users/craiglenzen/dev/sift`, under `projects/<project-slug>/adr/`. They exist so settled trade-offs are not reversed by accident.
+This project's significant technical decisions are written down in a separate notes repository, Sift, at `/Users/craiglenzen/dev/sift`. Check them before changing how something works, so that a choice made on purpose is not undone by accident.
 
-- **Before planning a change:** read `projects/<project-slug>/adr/index.md` in Sift and list `raw/*-adr-<project-slug>-*.md` there for captures not yet published. Name the `Accepted` ADRs and pending captures relevant to the task. Open a full ADR when it covers the area being changed or when the code carries an `adr: see YYYY-MM-DD-slug` comment pointing to it. Follow `Superseded by` links to the current ADR.
-- **Accepted ADRs are binding.** If a task seems to require going against one, raise it rather than working around it.
-- **When to record:** only for substantive, hard-to-reverse, or cross-cutting decisions. The threshold, steps, and template are in Sift at `.claude/skills/adr/SKILL.md` and `.claude/skills/adr/template.md`; read them before writing one.
-- **How to record:** write the draft to `raw/YYYY-MM-DD-adr-<project-slug>-<slug>.md` in Sift, add `// adr: see YYYY-MM-DD-slug` at the load-bearing code boundaries here, and commit the capture in the Sift repository with `sift: capture adr <project-slug>/YYYY-MM-DD-<slug>`. Do not write under `projects/<project-slug>/adr/` or push; publishing happens when `/process` is next run in Sift.
-- **If Sift cannot be read:** say once that ADRs could not be loaded and continue with the task.
+- **Where to look.** Published decisions are listed in `projects/<project-slug>/adr/index.md` inside Sift. Decisions written recently and not yet published are files matching `raw/*-adr-<project-slug>-*.md` there. Check both.
+- **Before you plan.** Say which `Accepted` decisions and unpublished drafts are relevant to the task, one line each. Read a decision in full if it concerns the part of the system you are about to change, or if the code you are editing has a comment of the form `adr: see YYYY-MM-DD-slug`. A decision marked `Superseded by` has been replaced; read the one it links to.
+- **Accepted decisions hold.** When the task conflicts with one, stop and bring it up. Do not quietly make an exception.
+- **Writing a new one.** Reserve this for choices that are costly to reverse or that the whole codebase must follow. Sift's `.claude/skills/adr/SKILL.md` gives the test and the procedure, and `.claude/skills/adr/template.md` the layout. Read both first.
+- **Where a new one goes.** Save the draft in Sift as `raw/YYYY-MM-DD-adr-<project-slug>-<slug>.md`. In this repository, add `// adr: see YYYY-MM-DD-slug` at the places in the code that depend on the decision. Commit the draft inside the Sift repository with the message `sift: capture adr <project-slug>/YYYY-MM-DD-<slug>`. Leave `projects/<project-slug>/adr/` alone and do not push. The draft is published when `/process` is next run in Sift.
+- **If Sift is unreachable.** Mention once that the decision records could not be read, then get on with the task.
 ```
 
-Commits made from another repository's session still pass through Git normally, but Sift's Claude Code commit hook only runs for sessions started in Sift. That is acceptable here because an ADR capture only adds a file to `raw/`.
+One limitation to know about: Sift's commit hook belongs to Sift's Claude Code settings, so it does not run for a commit made from a session in another repository. The risk is small, since recording an ADR only adds one new file under `raw/`.

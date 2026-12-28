@@ -1,46 +1,46 @@
 # Sift
 
-A personal second brain in plain Markdown, run with [Claude Code](https://claude.com/claude-code). Drop rough notes into an inbox; Claude sifts them into a linked wiki and project pages and keeps every original, unchanged, in an archive.
+A long-term memory in plain Markdown, operated with [Claude Code](https://claude.com/claude-code). You throw rough notes into an inbox. Claude sifts them into a wiki you can actually reread, tracks your projects, and files every original away untouched.
 
-## Folders
+## What is in here
 
 ```text
-raw/        Inbox: unprocessed captures (YYYY-MM-DD-<slug>.md), attachments in raw/assets/
-wiki/       Living topic pages, one topic per file, listed in wiki/index.md
-projects/   Active work: projects/<slug>/README.md, optional adr/ for decision records
-archive/    Every processed original, never edited or deleted
-.claude/    Skills, rules, hooks, and settings that make the above work
+raw/        the inbox: notes waiting to be sifted, plus raw/assets/ for attached files
+wiki/       one page per subject, all listed in wiki/index.md
+projects/   one folder per ongoing effort, with decisions and open questions
+archive/    the original of every sifted note, exactly as captured
+.claude/    the skills, rules, hooks, and settings that run all of this
 ```
 
-## Daily use
+## Using it
 
-Open this folder in Claude Code and use the skills, or just ask in plain words.
+Start Claude Code in this folder. Type a skill, or describe what you want in ordinary language.
 
-| Skill | What it does |
+| Skill | Result |
 | --- | --- |
-| `/capture <note, link, or file>` | Saves the input verbatim into `raw/`. |
-| `/process` | Merges everything in `raw/` into `wiki/` and `projects/`, archives the originals, commits. |
-| `/query <question>` | Answers from your notes with citations. Changes nothing. |
-| `/lint` | Reports broken links, index drift, missing sources, and the backlog. `/lint fix` repairs them. |
-| `/adr record <project> ...` | Captures an Architecture Decision Record for a software project. |
+| `/capture <note, link, or file>` | The input is stored in `raw/` word for word. |
+| `/process` | Everything in `raw/` is worked into the wiki and projects, the originals go to `archive/`, and the pass is committed. |
+| `/query <question>` | An answer drawn from your notes, with links to the files behind it. Nothing is modified. |
+| `/lint` | A report on dead links, index mismatches, pages without sources, and what is waiting in the inbox. `/lint fix` repairs what it can. |
+| `/adr record <project> ...` | An architecture decision for a software project is written up and queued for publishing. |
 
-You can also drop Markdown files straight into `raw/` yourself; `/process` picks them up.
+Saving a Markdown file into `raw/` by hand works too. The next `/process` will find it.
 
-## Guarantees
+## What you can rely on
 
-1. Originals are moved to `archive/`, never deleted.
-2. The archive is immutable.
-3. Existing pages are read and merged into before new ones are created.
-4. Every wiki and project page cites its archived sources, and every pass is one Git commit.
-5. Your wording is kept, and contradictions are logged under `## Open Questions` rather than overwritten.
+- Nothing you captured is ever lost. A note leaves the inbox only by moving to `archive/`, and archived files are never changed.
+- The wiki does not sprawl. Before a page is created, existing pages are searched and extended instead.
+- Every statement is traceable. Each page ends with links to the archived notes it came from.
+- Every pass can be undone. One run of a skill is one Git commit.
+- Your phrasing survives, and Claude does not referee your notes. When two notes disagree, both are kept and the disagreement is listed as an open question.
 
-The first two are enforced, not just requested: a permission rule denies edits under `archive/`, and a hook (`.claude/hooks/check-invariants.sh`) blocks any commit that modifies archived files or drops a note from `raw/` without an identical archive copy. Skills commit locally and never push.
+The first point is enforced by machinery as well as by instruction. Edits under `archive/` are refused by a permission rule, and `.claude/hooks/check-invariants.sh` stops any commit that alters an archived file or removes an inbox note without an exact copy in the archive. Skills commit locally and leave pushing to you.
 
-## How it is put together
+## How it is built
 
-- `CLAUDE.md` holds the core contract and loads in every session.
-- `.claude/rules/` holds page formats, scoped by path so they load when a matching file is opened.
-- `.claude/skills/` holds one skill per workflow. `lint` ships a dependency-free Python script for the mechanical checks; `process` runs the same script to verify its own work.
-- `.claude/settings.json` holds permissions and hook registration.
+- `CLAUDE.md` is the short contract every session starts with.
+- `.claude/rules/` defines what each kind of page looks like. Each rule file is tied to a folder and loads when a file there is opened.
+- `.claude/skills/` has one skill per job. The lint skill includes a small Python script with no dependencies that does the checking a script can do; `/process` runs the same script on its own output.
+- `.claude/settings.json` registers the permissions and hooks.
 
-To use ADRs from a project's own code repository, see `.claude/skills/adr/code-repo-setup.md`.
+`.claude/skills/adr/code-repo-setup.md` explains how to make a project's code repository aware of its decision records here.

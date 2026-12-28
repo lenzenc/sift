@@ -5,25 +5,25 @@ paths:
 
 # Project pages
 
-Each piece of active work has one folder, `projects/<project-slug>/`, with a `README.md`:
+A project is an effort with an aim and a trail of decisions. Each one gets a folder, `projects/<project-slug>/`, whose `README.md` looks like this:
 
 ```markdown
 # Project Name
 
-One or two lines on what the project is, linking to relevant topics such as [Topic](../../wiki/topic.md).
+What the project is for, in a sentence or two, pointing at the subjects it involves, such as [Topic](../../wiki/topic.md).
 
 ## Decisions
-- YYYY-MM-DD: <decision>.
+- YYYY-MM-DD: <what was decided>.
 
 ## Open Questions
-- <unresolved question>
+- <something not yet settled>
 
 ## Sources
 - [YYYY-MM-DD-slug.md](../../archive/YYYY-MM-DD-slug.md)
 ```
 
-- `## Decisions` holds dated bullets, oldest first, newest last. Decisions are appended, not rewritten: a reversed decision gets a new dated bullet that says what changed.
-- `## Open Questions` is omitted when there are none.
-- `## Sources` is required and comes last, deduplicated, oldest first.
-- A project with Architecture Decision Records also links `[ADRs](./adr/index.md)` from its overview. The `adr/` folder is created when the first ADR capture is processed, not ahead of time. Formats are in `.claude/rules/adr.md`.
-- Link attachments as `../../raw/assets/<file>`.
+- `## Decisions` is a running list in date order, latest at the bottom. Entries are added, never reworded. When a decision is reversed, the reversal is a new entry that says what it replaces.
+- Leave out `## Open Questions` if nothing is open.
+- `## Sources` is always present and always last: links into `archive/`, earliest first, each note once.
+- If the project has decision records, its opening lines also link `[ADRs](./adr/index.md)`. The `adr/` folder comes into existence when the project's first ADR is published; do not create it empty. See `.claude/rules/adr.md`.
+- An attached file is linked as `../../raw/assets/<file>`.

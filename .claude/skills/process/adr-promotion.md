@@ -1,39 +1,45 @@
 # Publishing an ADR capture
 
-Used by `/process` when a note in `raw/` is an ADR capture (`YYYY-MM-DD-adr-<project-slug>-<slug>.md`). An ADR is published as its own file rather than merged into wiki prose, because source code points at it by name. Formats are defined in `.claude/rules/adr.md`; read it first if it is not in context.
+`/process` follows this file for any inbox note that is an ADR draft (`YYYY-MM-DD-adr-<project-slug>-<slug>.md`). Unlike an ordinary note, a draft is not blended into wiki pages. It becomes a file of its own, because code comments refer to it by name. The layouts are in `.claude/rules/adr.md`; read that file now if you have not.
 
 ## Steps
 
-1. **Identify.** Take the project slug and ADR slug from the file name. Project slugs can contain hyphens, so confirm where the project slug ends using the `**Project:**` line and the folders in `projects/`. If the project cannot be determined, leave the capture in `raw/` and report it. If the project is clear but has no folder yet, create `projects/<project-slug>/README.md` in the standard shape.
+1. **Work out which project and which ADR.** Both slugs come from the file name, but a project slug may itself contain hyphens, so the split is ambiguous from the name alone. Settle it with the draft's `**Project:**` line and the list of folders in `projects/`. A draft whose project you cannot establish stays in `raw/`; say so in the report. A project that is clearly named but has no folder yet gets a `projects/<project-slug>/README.md` in the usual layout.
 
-2. **Deprecation captures.** If the capture has a `**Deprecates:** YYYY-MM-DD-slug` line, it retires an ADR without replacing it. Set the named ADR's `**Status:**` to `Deprecated — <one-line reason from the capture's Context>`, change its index entry's status to `**Deprecated**`, append a `deprecated` log line, and skip to step 8. A deprecation capture is not published as its own ADR.
+2. **Is it a withdrawal?** A draft carrying `**Deprecates:** YYYY-MM-DD-slug` withdraws that ADR and puts nothing in its place. For such a draft:
+   - set the named ADR's status line to `**Status:** Deprecated — <the reason, taken from the draft's Context, in one line>`;
+   - change the bold word on its index line to `**Deprecated**`;
+   - add a `deprecated` line to the log (format in step 7);
+   - go straight to step 8. The draft does not become an ADR file.
 
-3. **Publish.** Write `projects/<project-slug>/adr/YYYY-MM-DD-<slug>.md` with the capture's date and slug unchanged and its header lines and sections copied verbatim. Create the `adr/` folder if needed. Links in a capture are already written for this location; change a link target only if it would be broken in the published file.
+3. **Write the published file.** Create `projects/<project-slug>/adr/YYYY-MM-DD-<slug>.md`, making the `adr/` folder if this is the project's first. Date and slug are the draft's. The header lines and every section are reproduced exactly. Drafts are written with links that already suit this folder, so leave the links alone unless one would be dead here.
 
-4. **Sources.** Append to the published ADR:
+4. **Cite the draft.** Add at the end of the published file:
 
    ```markdown
    ## Sources
    - [YYYY-MM-DD-adr-<project-slug>-<slug>.md](../../../archive/YYYY-MM-DD-adr-<project-slug>-<slug>.md)
    ```
 
-5. **Index.** Create or update `projects/<project-slug>/adr/index.md`, adding `- [YYYY-MM-DD-slug](./YYYY-MM-DD-slug.md) — **<Status>** — One-line factual summary.` between the markers, newest first. Make sure the project `README.md` links `[ADRs](./adr/index.md)`.
+5. **List it.** In `projects/<project-slug>/adr/index.md` (create it from the layout in the rules if absent), add a line inside the markers, keeping the most recent date first: `- [YYYY-MM-DD-slug](./YYYY-MM-DD-slug.md) — **<Status>** — <the decision in one sentence>`. Check that the project's `README.md` contains `[ADRs](./adr/index.md)` and add it if not.
 
-6. **Supersede.** If the capture has `**Supersedes:** YYYY-MM-DD-old-slug`, change only the old ADR's `**Status:**` line to `Superseded by [YYYY-MM-DD-<slug>](./YYYY-MM-DD-<slug>.md)`, and change its index entry to `**Superseded**` with `(superseded by [YYYY-MM-DD-<slug>](./YYYY-MM-DD-<slug>.md))` appended to its summary. Leave the old ADR's Context, Decision, and Consequences as written: they are the record of what was believed at the time.
+6. **Retire what it replaces.** When the draft has `**Supersedes:** YYYY-MM-DD-old-slug`:
+   - in the old ADR, replace the status line with `**Status:** Superseded by [YYYY-MM-DD-<slug>](./YYYY-MM-DD-<slug>.md)` and touch nothing else in that file, since its body documents the thinking of its day;
+   - on the old ADR's index line, change the bold word to `**Superseded**` and add `(superseded by [YYYY-MM-DD-<slug>](./YYYY-MM-DD-<slug>.md))` after its sentence.
 
-7. **Log.** Append one line to `projects/<project-slug>/adr/log.md`, creating the file if needed. Get the timestamp with `date "+%Y-%m-%d %H:%M %Z"`.
+7. **Log it.** Add a line at the end of `projects/<project-slug>/adr/log.md`, creating the file from the layout in the rules if absent. `date "+%Y-%m-%d %H:%M %Z"` gives the timestamp.
 
    ```text
-   - YYYY-MM-DD HH:MM <TZ> | <name from **Recorded by:**> | created | YYYY-MM-DD-slug | <short note>
+   - YYYY-MM-DD HH:MM <TZ> | <the draft's **Recorded by:** value> | created | YYYY-MM-DD-slug | <short note>
    ```
 
-   For a supersession, also append a `superseded` line whose target is `YYYY-MM-DD-old-slug -> YYYY-MM-DD-slug`.
+   A replacement gets a second line with action `superseded` and target `YYYY-MM-DD-old-slug -> YYYY-MM-DD-slug`.
 
-8. **Cross-link.** If a wiki page covers the same subject, add a link from it to the published ADR, such as `[ADR: <title>](../projects/<project-slug>/adr/YYYY-MM-DD-<slug>.md)`, and cite the archived capture in that page's `## Sources`. A one-line dated bullet linking the ADR may be added to the project's `## Decisions`. Do not restate the ADR's content in wiki prose; two copies drift apart.
+8. **Connect it to the wiki.** Where a wiki page deals with the same matter, give it a link to the ADR, for instance `[ADR: <title>](../projects/<project-slug>/adr/YYYY-MM-DD-<slug>.md)`, and add the draft's archive path to that page's `## Sources`. The project's `## Decisions` list may get a dated one-liner that links the ADR. Keep the reasoning itself in the ADR only. A second copy in the wiki would slowly stop matching the first.
 
-Then return to `/process` sub-step 7 to archive the capture. ADR captures count as processed notes in the commit message and report; mention published, superseded, and deprecated ADRs on the report's second line.
+Now go back to `/process` sub-step 7 and file the draft in `archive/`. In the commit message and the report, a draft counts as one note. Name any ADRs published, replaced, or withdrawn on the second line of the report.
 
-## Checks before moving on
+## Before leaving this note
 
-- The published file name equals the capture's date and ADR slug.
-- Every dated ADR file in the folder appears exactly once in `adr/index.md`, and each entry's status word matches the file's `**Status:**` line.
+- The new file's name is the draft's date plus the ADR slug, nothing altered.
+- Each dated file in the `adr/` folder has exactly one index line, and the bold word on that line is the first word of the file's status.

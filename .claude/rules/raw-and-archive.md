@@ -6,28 +6,28 @@ paths:
 
 # Inbox and archive
 
-## `raw/` captures
+## Notes in `raw/`
 
-A capture is the input exactly as given, under a small header:
+A captured note is a small header followed by the input, untouched:
 
 ```markdown
 # <Short Title>
 Captured: YYYY-MM-DD
-Source: <url or original file name, only if there is one>
+Source: <where it came from: a URL or a file name>
 
-<the input, verbatim>
+<the input, word for word>
 ```
 
-- File name: `raw/YYYY-MM-DD-<slug>.md`, where the slug is 2–5 lowercase words. If the name is taken, add `-2`, `-3`, and so on; an existing capture is never overwritten.
-- Leave a blank line between the header lines and the body. Omit `Source:` when there is none.
-- Attachments are saved unchanged in `raw/assets/` with kebab-case names and linked as `../raw/assets/<file>`. That path, rather than `./assets/<file>`, keeps working after the note moves to `archive/`.
-- Files named `raw/YYYY-MM-DD-adr-<project-slug>-<slug>.md` are ADR captures with their own structure; see `.claude/rules/adr.md`.
-- Notes the owner drops in by hand may lack the header or the date prefix. Leave them as they are; processing handles them.
+- It is saved as `raw/YYYY-MM-DD-<slug>.md`, with a slug of two to five words. When that name is already in use, try `-2`, then `-3`, and so on. A note already in the inbox is never replaced.
+- One empty line separates the header from the body. The `Source:` line appears only when there is a source to name.
+- A file that accompanies a note is copied as-is into `raw/assets/` under a hyphenated lowercase name, and the note links to it as `../raw/assets/<file>`. Writing the link that way means it still resolves after the note has moved to `archive/`, which `./assets/<file>` would not.
+- A file named `raw/YYYY-MM-DD-adr-<project-slug>-<slug>.md` is an ADR capture and follows `.claude/rules/adr.md` instead of the layout above.
+- The owner may save notes here directly, without a header or a date in the name. Do not tidy them. `/process` copes with both.
 
 ## `archive/`
 
-- A processed note moves from `raw/` to `archive/YYYY-MM-DD-<slug>.md` with `git mv`, byte-for-byte unchanged.
-- If the file name has no date prefix, prepend the `Captured:` date, or today's date when there is none.
-- If the target name exists, add `-2`, `-3`, and so on. An archive file is never overwritten.
-- Archive files are permanent. They are not edited, renamed, or deleted, including to fix typos or broken links, because `## Sources` footers cite them as the original record.
-- Files in `raw/assets/` stay where they are after their note is archived.
+- Sifting a note ends with `git mv` from `raw/` to `archive/`, keeping the file's bytes exactly as they were.
+- A note whose name does not start with a date gets one added in front: the date on its `Captured:` line, or the current date if it has none.
+- When the destination name is in use, try `-2`, then `-3`, and so on. Nothing in the archive is ever replaced.
+- What is in the archive stays as it is, permanently. That includes mistakes: a typo or a dead link in an archived note is part of the record, and pages elsewhere cite the file as the original.
+- Attached files remain in `raw/assets/` after their note is archived.
