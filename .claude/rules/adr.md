@@ -18,7 +18,7 @@ The published file keeps the capture's exact date and slug, because source code 
 ## ADR file
 
 ```markdown
-# <Short Decision Title>
+# <The decision, as a short title>
 
 **Date:** YYYY-MM-DD
 **Status:** Accepted
@@ -47,7 +47,7 @@ The published file keeps the capture's exact date and slug, because source code 
 ```markdown
 # <Project Name> — Architecture Decision Records
 
-Active and historical architectural decisions for [<Project Name>](../README.md).
+Every architecture decision recorded for [<Project Name>](../README.md), current and retired.
 
 <!-- ADRS_START -->
 - [YYYY-MM-DD-newer-slug](./YYYY-MM-DD-newer-slug.md) — **Accepted** — One-line factual summary.
@@ -66,7 +66,7 @@ An append-only activity record; earlier lines are never rewritten.
 ```markdown
 # <Project Name> — ADR Activity Log
 
-Append-only record of ADR activity for [<Project Name>](../README.md).
+What happened to the ADRs of [<Project Name>](../README.md), and when. Lines are only ever added.
 
 - YYYY-MM-DD HH:MM <TZ> | <agent> | created | YYYY-MM-DD-slug | <short note>
 - YYYY-MM-DD HH:MM <TZ> | <agent> | superseded | YYYY-MM-DD-old-slug -> YYYY-MM-DD-new-slug | <short note>

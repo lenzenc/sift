@@ -24,7 +24,7 @@ $ARGUMENTS
 2. Where a page's `## Sources` point to archived notes that would confirm or fill in the answer, open them. The archive holds the original wording and details that the wiki summary may have compressed.
 3. If `raw/` has unprocessed notes, check them for relevant newer information and say that it comes from a note not yet processed.
 4. For questions about a project or a technical decision, read `projects/<project-slug>/adr/index.md` if it exists, open the relevant `Accepted` ADRs, and check `raw/*-adr-<project-slug>-*.md` for pending captures. Follow `Superseded by` links to the current ADR, and say when the answer relies on a pending capture.
-5. Write a concise answer. Cite each claim inline with a relative link from the repository root, for example `[Self-Serve Onboarding](wiki/self-serve-onboarding.md)`.
+5. Write a concise answer. Cite each claim inline with a relative link from the repository root, for example `[Episode Length](wiki/episode-length.md)`.
 6. If pages disagree, give both positions with their dates and point out the conflict instead of picking one.
 
 ## Constraints

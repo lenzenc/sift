@@ -7,7 +7,7 @@ paths:
 
 ## Topic pages
 
-`wiki/` is flat: one topic per file, no subfolders, named with the most common name for the topic in lowercase kebab-case (`self-serve-onboarding.md`).
+`wiki/` is flat: one topic per file, no subfolders, named with the most common name for the topic in lowercase kebab-case (`episode-length.md`).
 
 ```markdown
 # Topic Name
