@@ -9,12 +9,12 @@ Put this in the code repository's `.claude/settings.local.json`. The local file 
 ```json
 {
   "permissions": {
-    "additionalDirectories": ["/Users/craiglenzen/dev/sift"]
+    "additionalDirectories": ["~/dev/sift"]
   }
 }
 ```
 
-Launching with `claude --add-dir /Users/craiglenzen/dev/sift` has the same effect for one session.
+Launching with `claude --add-dir ~/dev/sift` has the same effect for one session.
 
 ## 2. Tell the session what to do
 
@@ -23,7 +23,7 @@ Paste the following into the code repository's `CLAUDE.md`, substituting the pro
 ```markdown
 ## Architecture Decision Records
 
-This project's significant technical decisions are written down in a separate notes repository, Sift, at `/Users/craiglenzen/dev/sift`. Check them before changing how something works, so that a choice made on purpose is not undone by accident.
+This project's significant technical decisions are written down in a separate notes repository, Sift, at `~/dev/sift`. Check them before changing how something works, so that a choice made on purpose is not undone by accident.
 
 - **Where to look.** Published decisions are listed in `projects/<project-slug>/adr/index.md` inside Sift. Decisions written recently and not yet published are files matching `raw/*-adr-<project-slug>-*.md` there. Check both.
 - **Before you plan.** Say which `Accepted` decisions and unpublished drafts are relevant to the task, one line each. Read a decision in full if it concerns the part of the system you are about to change, or if the code you are editing has a comment of the form `adr: see YYYY-MM-DD-slug`. A decision marked `Superseded by` has been replaced; read the one it links to.
