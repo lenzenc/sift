@@ -48,12 +48,10 @@ Commands use the selected project unless you name another. The selection is kept
 ### In the browser
 
 ```console
-$ cd ui
-$ npm install      # the first time only
-$ npm start
+$ make ui
 ```
 
-This opens Sift at `http://127.0.0.1:4317`. You can capture notes, links, transcripts, and files, process the inbox, read the wiki, work on projects, ask questions, and undo the last pass. It runs the same skills on the same files, so you can switch between it and the terminal freely. [ui/README.md](ui/README.md) has the details, including how it signs in.
+This installs what it needs the first time, then opens Sift at `http://127.0.0.1:4317`. Stop it with Ctrl+C. You can capture notes, links, transcripts, and files, process the inbox, read the wiki, work on projects, ask questions, and undo the last pass. It runs the same skills on the same files, so you can switch between it and the terminal freely. [ui/README.md](ui/README.md) has the details, including how it signs in.
 
 ### Starting over
 

@@ -3,9 +3,10 @@
 A local web app over this repository. It shows the files, and runs Claude Code when something needs judgment.
 
 ```console
-$ npm install      # the first time only
-$ npm start        # builds, then opens http://127.0.0.1:4317
+$ make ui          # from the repository root: installs if needed, builds, then opens http://127.0.0.1:4317
 ```
+
+Or, in this folder, `npm install` once and then `npm start`.
 
 Needs Node 23.6 or later. `PORT` changes the port. `SIFT_ROOT` points the app at another Sift folder.
 
