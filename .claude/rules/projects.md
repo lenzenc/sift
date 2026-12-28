@@ -26,4 +26,4 @@ What the project is for, in a sentence or two, pointing at the subjects it invol
 - Leave out `## Open Questions` if nothing is open.
 - `## Sources` is always present and always last: links into `archive/`, earliest first, each note once.
 - If the project has decision records, its opening lines also link `[ADRs](./adr/index.md)`. The `adr/` folder comes into existence when the project's first ADR is published; do not create it empty. See `.claude/rules/adr.md`.
-- An attached file is linked as `../../raw/assets/<file>`.
+- An attached file is linked as `../../raw/assets/<file>`, at the point where the text relies on what it shows. The page states in words what matters in the file.

@@ -24,7 +24,7 @@ What is currently known about the subject, stated briefly and in the owner's own
 - Drop `## Open Questions` when the page has none.
 - `## Sources` is always present and always the final section. Its links go to `archive/`, earliest first, each note once.
 - Point to related subjects in the running text: `[Other Topic](./other-topic.md)`.
-- An attached file is linked as `../raw/assets/<file>`.
+- An attached file is linked as `../raw/assets/<file>`, at the point where the text relies on what it shows. The page states in words what matters in the file, so it can be read and searched without opening the attachment.
 
 ## Adding to a page
 
