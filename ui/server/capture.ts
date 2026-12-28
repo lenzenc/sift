@@ -36,6 +36,8 @@ export function titleFrom(input: CaptureInput): string {
   const line = input.text.split(/\r?\n/).map(l => l.replace(/^[#>*\-\s]+/, '').trim()).find(Boolean) ?? ''
   const url = /^https?:\/\/(\S+)/.exec(line)
   if (url) return url[1].replace(/^www\./, '').replace(/[?#].*$/, '').replace(/\/$/, '').slice(0, 70)
+  const sentence = /^(\S+ .{8,58}?)[.!?](?= )/.exec(line)
+  if (sentence) return sentence[1]
   if (line) return line.length <= 60 ? line : line.slice(0, 60).replace(/\s+\S*$/, '') + '…'
   return path.parse(input.files?.[0]?.name ?? 'Note').name.replace(/[-_]+/g, ' ')
 }

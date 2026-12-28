@@ -65,5 +65,6 @@ test('names', () => {
   expect(slugOf('Café “Zürich” — naïve')).toBe('cafe-zurich-naive')
   expect(slugOf('日本語')).toBe('note')
   expect(titleFrom({ text: '\n## Hello *you*\nmore' })).toBe('Hello *you*')
+  expect(titleFrom({ text: 'Talked to Marco at the roastery. He says light roasts want hotter water, 96C.' })).toBe('Talked to Marco at the roastery')
   expect(titleFrom({ text: '', files: [{ name: 'kick_off-call.txt', data: new Uint8Array() }] })).toBe('kick off call')
 })

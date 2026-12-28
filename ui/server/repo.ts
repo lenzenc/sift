@@ -183,6 +183,7 @@ export function search(root: string, query: string): Hit[] {
     if (!words.every(w => low.includes(w))) return []
     const title = titleOf(text, p)
     const lines = text.split(/\r?\n/).filter(l => l.trim() && !l.startsWith('# '))
+      .map(l => l.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/^- (\[[ x]\] )?/, ''))
     const line = lines.find(l => words.some(w => l.toLowerCase().includes(w))) ?? ''
     const at = Math.max(0, Math.min(...words.map(w => line.toLowerCase().indexOf(w)).filter(i => i >= 0), 1e9) - 80)
     return [{ path: p, title, excerpt: line ? (at && at < 1e8 ? '…' : '') + line.slice(at < 1e8 ? at : 0).slice(0, 240) : '',

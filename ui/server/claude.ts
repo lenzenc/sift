@@ -19,7 +19,16 @@ const SHARED = `This session was started from the Sift web app, not a terminal.
 - Run each git command in its own Bash call.
 - The owner reads your reply in the app. Write file links relative to the repository root.`
 
-/** What the process and project skills already allow themselves: pages in wiki/ and projects/. */
+/** Needed by the lookups the skills make while loading. */
+const LOOKUPS = ['Bash(ls *)', "Bash(grep -v '^assets$')", 'Bash(true)']
+/**
+ * What .claude/settings.json and the skills already allow. A skill's own list ends
+ * with its turn, so without this every step after a reply would need an approval.
+ */
+const ROUTINE = ['Bash(git add *)', 'Bash(git mv *)', 'Bash(git commit *)', 'Bash(git status *)', 'Bash(git diff *)', 'Bash(git log *)',
+  'Bash(python3 .claude/skills/lint/scripts/lint.py)', 'Bash(rm -f .current-project)']
+
+/** Pages in wiki/ and projects/, and new notes in raw/: what the skills already allow themselves. */
 export function isPageWrite(root: string, tool: string, input: Record<string, unknown>): boolean {
   if (tool !== 'Write' && tool !== 'Edit') return false
   const file = String(input.file_path ?? '')
@@ -32,6 +41,7 @@ export function isPageWrite(root: string, tool: string, input: Record<string, un
   if (fs.existsSync(abs) && fs.lstatSync(abs).isSymbolicLink()) return false
   const real = path.join(fs.realpathSync(dir), ...missing) + path.sep
   const base = fs.realpathSync(root)
+  if (real === path.join(base, 'raw') + path.sep) return tool === 'Write' && !fs.existsSync(abs)
   return ['wiki', 'projects'].some(a => real.startsWith(path.join(base, a) + path.sep))
 }
 
@@ -62,6 +72,7 @@ export function optionsFor(kind: 'write' | 'read', context = ''): Options {
     tools: kind === 'read'
       ? ['Read', 'Glob', 'Grep', 'Bash', 'Skill']
       : ['Read', 'Glob', 'Grep', 'Bash', 'Skill', 'Write', 'Edit', 'AskUserQuestion'],
+    allowedTools: kind === 'read' ? LOOKUPS : [...LOOKUPS, ...ROUTINE],
     disallowedTools: ['Skill(reset)', 'Bash(git push *)', ...(kind === 'read'
       ? ['Bash(git add *)', 'Bash(git mv *)', 'Bash(git commit *)'] : [])],
   }
@@ -98,7 +109,8 @@ export async function runClaude(root: string, kind: 'write' | 'read', prompt: st
         if (b.type === 'tool_use') hooks.onStep(describe(root, b.name, b.input as Record<string, unknown>))
     } else if (m.type === 'result') {
       result = m.subtype === 'success'
-        ? { ok: !m.is_error, text: m.result, cost: m.total_cost_usd }
+        // A skill that was refused while loading ends as a success with this text.
+        ? { ok: !m.is_error && !m.result.startsWith('Shell command permission check failed'), text: m.result, cost: m.total_cost_usd }
         : { ok: false, text: m.errors?.join('\n') || m.subtype, cost: m.total_cost_usd }
     }
   }
